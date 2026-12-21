@@ -1,0 +1,30 @@
+# 古文日和
+
+[古文日和を開く](https://beep16band.github.io/kokyo/kobun-biyori/)
+
+中学生向けの高校入試対策サイトです。最初に「実力診断」の6問を解くと、おすすめの単元が表示されます。
+
+- [学習コース](https://beep16band.github.io/kokyo/kobun-biyori/#courses)で、歴史的仮名遣いから入試演習50題まで学べます。
+- [古文常識](https://beep16band.github.io/kokyo/kobun-biyori/#culture)では、挿絵の数字を押して、人物の行動や道具の意味を確かめます。
+- [今日のミッション](https://beep16band.github.io/kokyo/kobun-biyori/#missions)で、毎日の課題とログインの記録を確認できます。
+- [古語無双](https://beep16band.github.io/kokyo/kobun-biyori/#musou)では、制限時間内に古語の意味を選びます。
+- [古典札合戦](https://beep16band.github.io/kokyo/kobun-biyori/#game)では、学習や札ガチャで集めた札を使って対戦します。
+
+## 音と学習記録
+
+音楽は最初の操作で始まります。右上のスピーカーで消音でき、歯車から音楽と効果音の音量を別々に調整できます。札を置く演出を抑える設定もあります。
+
+学習記録、所持札、対戦の続きはブラウザに保存されます。別の端末やオフライン版へ移すときは、歯車の「記録を書き出す」で保存し、移動先で「記録を読み込む」を使ってください。読み込みは移動先の記録を置き換えます。
+
+## 素材
+
+音楽は [BGMer](https://bgmer.net/) の4曲を使用しています。端末での再生用に音量とビットレートを調整しています。
+
+| 画面 | 楽曲 |
+| --- | --- |
+| ホーム・学習 | [ソメイヨシノ](https://bgmer.net/music/220/) |
+| 札ガチャ | [雫のワルツ](https://bgmer.net/music/397/) |
+| 古語無双 | [漢太鼓](https://bgmer.net/music/223/) |
+| 古典札合戦・図鑑 | [悠久庭園](https://bgmer.net/music/228/) |
+
+書体は Noto Serif CJK JP のサブセットです。SIL Open Font License 1.1 の全文は index.html に記載しています。本文と教材の出典は、各単元とサイト下部の「使い方・出典」から確認できます。
