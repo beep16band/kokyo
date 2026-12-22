@@ -1449,6 +1449,77 @@ body.inMusou{background:#05101f;color:#fff8e8}
 @media(max-width:415px){.navrow .drawEntry{font-size:min(.85rem,3.6vw)}.navrow .logo{font-size:min(1.22rem,5vw)}}
 @media(min-width:1071px) and (max-width:1399px){.navrow .logo{font-size:min(1.48rem,2.3vw)}.navrow nav a{font-size:min(.94rem,1.45vw)}.navrow .drawEntry{font-size:min(1rem,1.5vw)}}
 
+</style>
+<style>
+/* 札合戦 — 勝負にかける札と受け取り */
+.duelLine,.victoryDraft>.row{justify-content:space-between;flex-wrap:wrap}
+dialog:has(.riskDeck) .modalTitle{margin:0 0 10px;padding:13px 0 10px}
+.riskDeck{margin:10px 0 16px}
+.riskDeck>div{min-width:0;position:relative}
+.riskDeck .atRisk .card{outline:2px solid #b33a21;outline-offset:2px}
+.atRisk>span:last-child{position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;white-space:nowrap;border-radius:3px;background:#a33620;color:#fff8e5;box-shadow:0 2px 3px #30180821;padding:3px 7px;font:bold .72rem/1.35 sans-serif}
+.terms{margin:8px 0}
+.terms>div{display:grid;grid-template-columns:5.1em auto;padding:5px 8px;font-size:.94rem;line-height:1.55;align-items:baseline}
+.terms b{color:#116658}.terms>div:nth-child(2){background:#fdf1e8;border-radius:4px}
+.terms>div:nth-child(2) b,.terms strong{color:#a1321e}.terms>div:last-child b{color:#60584c}
+.stakeRule{font-size:.81rem;line-height:1.6;display:block;color:#625f56}
+.opponentPreview{margin:10px 0}.opponentPreview>summary{min-height:40px;padding:7px 4px;font-size:.93rem}
+.opponentPreview .deck{margin:5px 0 15px}
+.returnInfo,.challengeBack{display:flex;align-items:center;gap:12px}
+.returnInfo .thumb,.challengeBack .thumb{width:41px;height:51px;border-radius:4px;object-fit:cover}
+.returnInfo{font-weight:600;font-size:.96rem;color:#155b48;margin:12px 0}
+.opponentPreview+p,.offerNote{font-size:.92rem;line-height:1.6}
+dialog:has(.riskDeck)>.actions{position:sticky;bottom:-1px;z-index:4;margin-top:4px;padding:10px 0;background:white;box-shadow:0 8px white}
+dialog:has(.riskDeck){padding-bottom:9px}
+.recoverList>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0 16px}
+.recoverList p{margin:0;font-size:.94rem}
+.recoverList+.disclosure{margin-top:0;border-top:0}
+.challengeBack{min-width:0;text-align:left;color:var(--deep);background:#f5f1e6;padding:10px 14px;border-radius:6px;font-size:.95rem}
+.challengeBack:hover,.challengeBack:focus-visible{background:#e3edde}
+.challengeBack span{flex:1}.challengeBack b,.challengeBack small{display:block}.challengeBack small{font-size:.82rem}
+.card.loanCard{--edge:#d1c5a3;--face:#2b4d56;background:radial-gradient(ellipse at 66% 61%,#507879,#253e46 68%,#12252f)}
+.card.loanCard>.flower{position:absolute;width:72%;height:auto;top:24%;left:24%;color:#fff5d342;transform:rotate(17deg)}
+.loanSeal{position:absolute;right:10%;bottom:25%;color:#fff0c5;font:600 15cqw/1 var(--serif);border:1px solid;padding:3cqw;transform:rotate(6deg)}
+.matchend{scroll-margin:10px;color:#fff8df;background:radial-gradient(ellipse at 50% 0,#325b46,#102f29 80%);border:1px solid #c2a96f;box-shadow:inset 0 0 0 4px #102b2480}
+.matchend p{display:block;font-size:.96rem;line-height:1.7;color:inherit}
+.matchend small{color:#ccdbc7}
+.victoryDraft .finalTally{margin:0;white-space:nowrap}
+.draftRow{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,26px);justify-content:center;margin:18px auto 2px;max-width:930px}
+.draftCard{width:calc(20% - min(2vw,26px));max-width:144px}
+.draftCard:hover .card,.draftCard:focus-visible .card{outline:2px solid #fbd581;outline-offset:2px;box-shadow:0 0 19px #e4b75569}
+.draftCard .card strong{display:none}
+.draftName,.draftCard small{display:block}
+.draftName{margin:9px 0 3px;color:#fff7e4;font:700 .98rem/1.35 var(--serif)}
+.draftCard small{font-size:.83rem;line-height:1.5;color:#ffdf91}
+.again small{color:#d6dbd4}.recover small{color:#90f3dc;font-weight:700}
+.offerDetail h3{margin:4px 0;font-size:1.5rem}
+.offerNote{background:#f4f1e5;border-radius:6px;padding:10px 14px;color:#594626}
+.exchangeEnd{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.endFace{flex:0 0 min(110px,20%)}.endText{flex:1;min-width:min(225px,52%)}
+.exchangeEnd .actions{max-width:100%;gap:10px;justify-content:flex-start}
+.lostCard{background:radial-gradient(ellipse at 20% 0,#673e2c,#302925 85%);border-color:#e18b6a}
+.lostCard h2{color:#ffb396}.lostCard .text{color:#ffe2bf}.lostCard small{color:#ecdbce}
+.deckChange{display:block;margin-top:5px}
+@media(prefers-reduced-motion:no-preference){.redeemed .endFace{animation:winCard .55s ease-out both}
+@keyframes winCard{0%{transform:translateY(-15%) rotate(-9deg) scale(.7);opacity:.25}64%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:none;filter:none}}}
+@media(max-width:730px){
+ .victoryDraft>.row{gap:5px}.victoryDraft .finalTally{font-size:.88rem}
+ .victoryDraft .finalTally b{font-size:1.25rem}
+ .draftRow{gap:14px 9px;margin:12px auto 4px}
+ .draftCard{width:calc((100% - 19px)/3);max-width:115px}
+ .draftName{font-size:.88rem;letter-spacing:0;margin:7px 0 2px}.draftCard small{font-size:.76rem}
+ .exchangeEnd{gap:12px}.endFace{flex-basis:24%}
+ .exchangeEnd .actions{width:100%;gap:6px 12px}.exchangeEnd .text{font-size:.87rem}
+ .exchangeEnd .btn{font-size:.92rem;padding:9px 14px}
+ .matchend p{font-size:.9rem}
+ .terms>div{font-size:.88rem;padding:5px 4px;grid-template-columns:4.5em auto}
+ .duelLine,.duelLine small{font-size:.83rem}
+ .deck.matchDeck{gap:6px}.atRisk>span:last-child{font-size:.66rem;padding:2px 4px}
+ .offerDetail{grid-template-columns:33% 1fr;gap:15px}.offerDetail .card{width:100%}.offerDetail p{font-size:.92rem;margin:4px 0}
+ .offerDetail h3{font-size:1.17rem}
+}
+@media(max-width:380px){.draftName{font-size:.78rem}.draftCard small{font-size:.72rem}.matchend{padding:12px 9px}.duelLine{gap:6px}.offerDetail{grid-template-columns:31% 1fr;gap:10px}}
+
 </style></head>
 <body><header></header><main tabindex="-1"></main><footer></footer><dialog aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status"></div>
@@ -2604,31 +2675,14 @@ const tiers=[
 [24,25,68,69,70,71,72,73,74,92,103],[26,14,75,76,77,78,80,81,83,85,89],
 [15,16,17,29,79,84,86,87,88,93,95],[27,28,94,96,97,100,101,102,104,105,106],
 [30,31,32,33,34,35,98,99,107,108,109]];
-// Keep the original first and third wins, plus five early rematch prizes.
-const winPrizes=[[2,47,8],[7,4,37],[9,53,41],[10,49,12],[54,55,67],[24,null,69],[75,null,77],[15,null,16],[96,null,100],[107,null,32]];
-const holds=(b,places)=>places.filter(i=>b.board[i]?.side===0).length;
-const corners=b=>holds(b,[0,2,6,8]);
-const challenges=[
- [36,'札を回して勝利',b=>b.used],
- [43,'中央を取って勝利',b=>holds(b,[4])],
- [13,'四隅のうち２か所以上を取って勝利',b=>corners(b)>=2],
- [11,'一手で２枚以上取って勝利',b=>b.multi],
- [52,'７枚以上で勝利',b=>scoreSide(b,0)>=7],
- [62,'回転を使わずに勝利',b=>!b.used],
- [60,'中央と隅１か所以上を取って勝利',b=>holds(b,[4])&&corners(b)],
- [25,'四隅のうち３か所以上を取って勝利',b=>corners(b)>=3],
- [14,'同数か和で相手の札を取って勝利',b=>b.technique],
- [17,'縦・横・斜めのどこか１列をそろえて勝利',b=>[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(line=>holds(b,line)===3)]
-];
-const battleLoot=winPrizes.map((a,m)=>[...a.filter(i=>i!=null),challenges[m][0]]);
-const prizeLabel=(m,i)=>i===challenges[m][0]?challenges[m][1]+'（または通算５勝）':['初勝利','通算２勝','通算３勝'][winPrizes[m].indexOf(i)];
+const battleLoot=[[2,47,8,36],[7,4,37,43],[9,53,41,13],[10,49,12,11],[54,55,67,52],[24,69,62],[75,77,60],[15,16,25],[96,100,14],[107,32,17]];
 const drawPool=[5,38,46,65,39,45,48,50,51,42,44,56,57,22,61,74,26,28,109,40];
 const examLoot=tiers.flat().filter(i=>![...starters,...battleLoot.flat(),...drawPool].includes(i));
 examLoot.push(...examLoot.splice(examLoot.indexOf(35),1));
 const foes=['鈴の巫女','山寺の師匠','見習い陰陽師','紅の武者','笛の名手','狐面の術師','鵺','青龍','蘆屋道満','安倍晴明'];
 const foeImg=[110,111,112,113,114,115,77,15,100,32];
 const passReq=[0,0,1,2,3,5,8,12,16,20];
-const examCount=()=>examLoot.filter(i=>s.owned.includes(i)).length;
+const examCount=()=>examLoot.filter(i=>s.owned.includes(i)||heldBy(i)!=null).length;
 const openFoe=m=>m===0||s.wins[m-1]>0&&examCount()>=passReq[m];
 const vTemplates=[[5,3,1,2],[6,2,2,2],[4,4,3,2],[5,5,2,1],[4,3,4,2],[2,3,6,1],[5,2,3,3],[3,4,2,3],[1,4,4,4],[3,2,3,5],[2,6,3,1]];
 const rotate=(v,n=1)=>v.map((_,i)=>v[(i-n+4)%4]);
@@ -2640,14 +2694,92 @@ tiers.forEach((list,l)=>list.forEach((i,j)=>{
  c.v=rotate(v,(l*j+j+l)%4);if(i===35)c.v=[10,8,9,7];
  c.exam=examLoot.indexOf(i);c.foe=battleLoot.findIndex(ls=>ls.includes(i));
  c.via=c.exam>=0?'入試':c.foe>=0?'対戦':starters.includes(i)?'初期':'ガチャ';
- c.source=c.exam>=0?'入試演習 第'+(c.exam+1)+'題で小問５問中４問以上正解':c.foe>=0?foes[c.foe]+'戦で'+prizeLabel(c.foe,i):c.via==='初期'?'最初の５枚':'ガチャまたは重複札の交換';
+ c.source=c.exam>=0?'入試演習 第'+(c.exam+1)+'題で小問５問中４問以上正解':c.foe>=0?foes[c.foe]+'に勝ち、相手の手札から選ぶ':c.via==='初期'?'最初の５枚':'ガチャ・重複札の交換・対戦相手の手札から獲得';
 }));
 function shuffleSeed(seed){
  let n=seed*717+93;
  return shuffle([0,1,2,3],()=>{n=(n*16807)%2147483647;return n/2147483647})
 }
-const opponentDecks=[[5,2,38,47,65],[4,36,37,40,7],[9,41,49,53,58],[10,20,21,12,13],[54,52,60,67,63],[24,69,72,74,103],[75,77,78,14,83],[15,16,17,29,86],[96,100,101,104,105],[107,32,108,31,99]];
-function award(i){if(!cards[i]||s.owned.includes(i))return false;s.owned.push(i);return true}
+// Original collections have 110 entries. Practice cards are only used for empty deck slots.
+const practiceNames=['桜','藤','葵','菊','梅'];
+const practiceCards=practiceNames.map((name,n)=>({
+ i:110+n,name:name+'の貸し札',lv:0,r:0,loan:true,
+ v:[[4,2,3,2],[2,4,2,3],[3,2,4,2],[2,3,2,4],[3,3,3,2]][n],
+ text:'手持ちが５枚に足りないときの練習用です。札を手に入れると、自動で入れ替わります。'
+}));
+const cardInfo=id=>cards[id]??practiceCards[id-110];
+const isCard=i=>Number.isInteger(i)&&i>=0&&i<110;
+const isLoan=i=>Number.isInteger(i)&&i>=110&&i<115;
+const totalPower=i=>cardInfo(i).v.reduce((a,b)=>a+b,0);
+const byPower=(a,b)=>cardInfo(b).lv-cardInfo(a).lv||totalPower(b)-totalPower(a);
+const stake=deck=>deck.filter(isCard).sort(byPower)[0]??null;
+const heldBy=(i,state=s)=>state.taken?.find(x=>x.i===i)?.m;
+const owed=(b=s.battle)=>!!b?.end&&b.won&&b.trade?.kind==='choose';
+function fillDeck(state=s){
+ const keep=new Set(),deck=Array.from({length:5},(_,ix)=>{
+  const i=state.deck[ix];
+  if(!isCard(i)||!state.owned.includes(i)||keep.has(i))return null;
+  keep.add(i);return i
+ });
+ const rest=state.owned.filter(i=>!keep.has(i)).sort(byPower);
+ let j=0;
+ state.deck=deck.map(i=>i??rest.shift()??(110+j++))
+}
+function award(i){
+ if(!isCard(i)||s.owned.includes(i))return false;
+ s.owned.push(i);
+ if(s.taken)s.taken=s.taken.filter(x=>x.i!==i);
+ if(s.deck.some(isLoan))fillDeck();
+ return true
+}
+// Offers are always drawn from the actual five cards used in this match.
+// Exclusive exam cards can only reappear after their owner has lost them.
+function opponentCards(m,wanted=null){
+ const lost=(s.taken||[]).filter(x=>x.m===m).map(x=>x.i);
+ const returned=lost.includes(wanted)?wanted:lost[0];
+ const normal=[...battleLoot[m]];
+ if(returned!=null&&!normal.includes(returned))normal.push(returned);
+ const fill=drawPool.filter(i=>cards[i].lv<=m+1&&!normal.includes(i)&&heldBy(i)==null)
+   .sort((a,b)=>cards[b].lv-cards[a].lv);
+ const reserve=drawPool.filter(i=>cards[i].lv<=m+1&&!normal.includes(i)&&!fill.includes(i));
+ // Vary the last slots on rematches without previewing a different hand.
+ const high=fill.filter(i=>cards[i].lv===cards[fill[0]]?.lv);
+ const begin=high.length?s.plays%high.length:0;
+ return [...normal,...high.slice(begin),...high.slice(0,begin),...fill.slice(high.length),...reserve].slice(0,5)
+}
+function newMatch(m,wanted=null){
+ fillDeck();
+ const mine=s.deck.slice(),rival=shuffle(opponentCards(m,wanted));
+ return {m,side:s.plays%2,board:Array(9).fill(null),mine,rival,player:mine.slice(),cpu:rival.slice(),
+  used:false,turn:0,sel:null,end:false,log:[],last:-1,events:[]}
+}
+function settle(b){
+ if(b.end||!b.board.every(Boolean))return;
+ const count=scoreSide(b,0);
+ b.end=true;b.won=count>5;b.tie=count===5;s.plays++;
+ if(b.tie){b.trade={kind:'tie'};return}
+ if(b.won){
+  s.wins[b.m]++;
+  b.trade={kind:'choose'};return
+ }
+ const i=stake(b.mine);
+ if(i==null||!s.owned.includes(i)){b.trade={kind:'practice'};return}
+ const slot=s.deck.indexOf(i);
+ s.owned=s.owned.filter(x=>x!==i);
+ (s.taken??=[]).unshift({i,m:b.m});
+ if(s.pendingDraw?.some(d=>d.i===i))delete s.pendingDraw;
+ fillDeck();
+ b.trade={kind:'lost',i,replacement:slot>=0?s.deck[slot]:null}
+}
+function claimCard(i){
+ const b=s.battle;
+ if(!owed(b)||!isCard(i)||!b.rival.includes(i))return false;
+ const back=heldBy(i)!=null;
+ const fresh=award(i);
+ if(!fresh)s.dupes++;
+ b.trade={kind:'gain',i,fresh,back};
+ save();return true
+}
 const drawChances=[50,30,14,5,1];
 function drawOne(rnd=Math.random){
  if(!s.tickets)return null;
@@ -2711,14 +2843,24 @@ const fresh=()=>({v:1,review:[],pin:[],fav:[],history:[],days:{},done:{},runs:{}
 const key='kobun-biyori.v1';
 let s=fresh();
 try{let d=JSON.parse(localStorage.getItem(key));if(d?.v===1)s={...s,...d}}catch{storage=false}
-// Honour previous wins on local and imported records. Old draws stay owned.
-function creditWins(){
- s.wins.forEach((n,m)=>{
-  winPrizes[m].forEach((i,j)=>{if(i!=null&&n>j)award(i)});
-  if(n>=5)award(challenges[m][0]);
- })
+// Previous versions recorded the owner in the move log but not in each flipped cell.
+// Restore an unfinished match from those moves. Never re-grant old win-count prizes.
+function restoreMatch(state){
+ const b=state.battle;
+ if(!b||b.end||b.mine&&b.rival)return;
+ const start=[[],[]];
+ for(const line of [...b.log].reverse()){
+  const m=/^(自分|相手)の「([^」]+)」/.exec(line);
+  if(!m)continue;
+  const c=cards.find(c=>c.name===m[2]);
+  if(c)start[m[1]==='自分'?0:1].push(c.i)
+ }
+ start[0].push(...b.player);start[1].push(...b.cpu);
+ if(start.some(hand=>hand.length!==5||new Set(hand).size!==5))return false;
+ b.mine=state.deck.every(i=>start[0].includes(i))?state.deck.slice():start[0];
+ b.rival=start[1];return true
 }
-creditWins();
+if(restoreMatch(s)===false)s.battle=null;
 let lastSaved='';
 function save(){
  try{
@@ -2767,7 +2909,7 @@ function catalog(){
  return wrap(title('学習コース','気になる単元から、どこでも始められます。',B('実力診断','diagnose','text','target'))+
  `${learningLinks()}<div class="actions tabs courseTabs">${['全単元',...courses.map(c=>c.name)].map((t,i)=>A(`<span>${t}</span><span>${['全単元','入門','基礎','標準','入試演習'][i]}</span>`,'courses'+(i?'/'+(i-1):''),'tab '+(i-1===c?'on':''))).join('')}</div>
  ${courses.map((v,i)=>c===-1||c===i?`<section class="catalog" style="--tone:${v.theme}"><div class="chapter"><img src="${schoolImage('art/season'+i+'.webp')}" alt=""><div><h2>${v.name} ${lvl(i)}</h2><p>${v.desc}</p></div><span>${complete(i)} / ${group(i).length}${i===3?"題":""} 完了</span></div>
- ${i===3?`<div class="stage"><div class="row"><select aria-label="入試演習の範囲" id="examRange">${Array.from({length:5},(_,j)=>`<option value="${j}" ${j===examPage?'selected':''}>第${j*10+1}題〜第${j*10+10}題　${units[24+j*10].stage}</option>`).join('')}</select><small>限定札　${examCount()} / 50 枚</small></div></div>`:''}
+ ${i===3?`<div class="stage"><div class="row"><select aria-label="入試演習の範囲" id="examRange">${Array.from({length:5},(_,j)=>`<option value="${j}" ${j===examPage?'selected':''}>第${j*10+1}題〜第${j*10+10}題　${units[24+j*10].stage}</option>`).join('')}</select><small>限定札の獲得実績　${examCount()} / 50 枚</small></div></div>`:''}
  <div class="lessons">${group(i).filter(u=>i!==3||Math.floor((u.n-1)/10)===examPage).map(u=>{let d=s.done[u.id],mid=s.runs[u.id]&&!s.runs[u.id].done;return `<a href="#study/${u.id}"><span class="num ${i===3?'examNo ':''}${d?'complete':''}">${i===3?'第'+u.n+'題':String(u.n).padStart(2,'0')}</span><div><b>${u.title}</b><small>${u.source!=='例文'?u.source+'　':''}${u.time}分・${u.write?'小問５問＋記述１問':u.qs.length+'問'}</small></div><div class="right">${mid?'中断中':d?'最高 '+d.best+'/'+u.qs.length:ic('book')}${i===3?thumb(examLoot[u.n-1]):''}</div></a>`}).join('')}</div></section>`:'').join('')}`)
 }
 let term='',wc=0,incoming;
@@ -2819,7 +2961,7 @@ function guide(){
  <h3>絵で読む古文常識</h3><p>絵の数字を押すと、道具の名前や身分、人物の行動の意味を確かめられます。大きく映したいときは「拡大」を押しましょう。</p>
  <h3>ログインとミッション</h3><p>このブラウザで１日１回、自動で花印がつき、ガチャ券が１枚もらえます。３つのミッションを達成すると、星印ともう１枚がもらえます。端末の日付で毎日更新します。古語の５問には古語無双やかるたも含みます。「わからない」で進めた問題は数えません。</p>
  <h3>古語無双</h3><p>最初は60秒。タップか数字キーで、古語の意味を四択から選びます。正解で１秒回復、間違えると５秒減ります。10連続正解で無双フィーバー。10問以上答えて正答率70％以上で終えると、１日１回ガチャ券が１枚もらえます。</p>
- <h3>古典札合戦</h3><p>各単元で初めて１問以上正解するとガチャ券１枚、初めて全問正解するとさらに１枚。今日の一問の正解と、古語かるた５枚の取り切りでも各１日１枚です。入試演習は各題の小問５問中４問以上の正解で限定札を獲得できます。課金はありません。</p>
+ <h3>古典札合戦</h3><p>勝てば相手の手札から好きな１枚を選べます。負けると、対戦に使ったデッキから最も強い１枚を相手に渡します。引き分けなら移動はありません。</p><p>各単元で初めて１問以上正解するとガチャ券１枚、初めて全問正解するとさらに１枚。今日の一問の正解と、古語かるた５枚の取り切りでも各１日１枚です。入試演習は各題の小問５問中４問以上の正解で限定札を獲得できます。課金はありません。</p>
  ${BiyoriAudio.guide()}
  <h3>本文と出典</h3><p>本文は各単元に記した古典作品を学習用に抜粋・再話し、表記・句読点を整えています。本文は伝本により異なります。例文・訳・設問・解説は学習用に作成しました。ふりがなには歴史的仮名遣いも含みます。</p><p>設計の参考　文部科学省『中学校学習指導要領解説 国語編』（平成29年告示）、兵庫県教育委員会『令和８年度兵庫県公立高等学校入学者選抜学力検査に関する実施結果について（詳細）』参考２。</p><p>補足資料　国立国会図書館「日本の暦」和風月名、風俗博物館「日本服飾史」、京都市埋蔵文化財研究所の平安京資料を参照。用語集の読みは現代仮名遣いを基本にしています。</p><p>人物・伝承の挿絵は創作イメージです。使用書体は Noto Serif CJK JP のサブセットです。</p>`)
 }
@@ -2830,7 +2972,7 @@ function render(keep=false){
  if(typeof Musou!=='undefined')Musou.dispose();
  let views={home,missions:Daybook.page,musou:Musou.screen,karuta,grammar:academy,culture:academy,glossary,courses:catalog,study:lesson,run:quiz,score:result,words:dictionary,review,stats,game:hub,album,draw:lottery,battle:arena};
  if(!Object.hasOwn(views,route))route='home';
- if(arg&&!/^(?:[0-3]|saved|plus|multi|life|u\d{1,3}|diag|words|single|daily|pins|mistakes|retry|foes)$/.test(arg))arg=undefined;
+ if(arg&&!/^(?:[0-3]|saved|plus|multi|life|u\d{1,3}|diag|words|single|daily|pins|mistakes|retry|foes|deck)$/.test(arg))arg=undefined;
  if(route==='study'&&!getUnit(arg)||['score','run'].includes(route)&&!s.runs[arg])route='courses';
  if(['score','run'].includes(route))route=s.runs[arg].done?'score':'run';
  if(route==='battle'&&!s.battle)route='game';
@@ -2851,7 +2993,7 @@ function render(keep=false){
  if(!keep){scrollTo(0,0);main.focus({preventScroll:true})}
  BiyoriAudio.sync();
  if(route==='run')startTimer();
- if(route==='battle')autoMove();
+ if(route==='battle'){autoMove();if(!keep&&s.battle.end)$('.matchend')?.scrollIntoView({block:'nearest'})}
  if(route==='musou')Musou.mount();
  save()
 }
@@ -2897,7 +3039,7 @@ function init(){
   else if(a==='nextword'){let l=filtered();if(l.length<2)l=words;wordInfo(l[(l.indexOf(words[n])+1)%l.length])}
   else if(a==='export'){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));link.download='古文日和_記録_'+stamp()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),20000)}
   else if(a==='import')$('#restore').click();
-  else if(a==='replace'&&incoming){s=incoming;creditWins();Daybook.login();incoming=null;clearTimeout(drawTimer);turning=false;drawResult=[];save();go('home');msg('記録を読み込みました')}
+  else if(a==='replace'&&incoming){s=incoming;restoreMatch(s);Daybook.login();incoming=null;clearTimeout(drawTimer);turning=false;drawResult=[];save();go('home');msg('記録を読み込みました')}
   else if(!studyAction(a,p,el))gameAction(a,p,y,el)
  });
  document.addEventListener('input',e=>{
@@ -2923,11 +3065,38 @@ function init(){
 function valid(d){
  const num=n=>Number.isSafeInteger(n)&&n>=0;
  if(d.v!==1||!Object.keys(fresh()).every(k=>Object.hasOwn(d,k)))return false;
- if(!d.owned.every(i=>num(i)&&cards[i])||new Set(d.deck).size!==5||d.deck.length!==5||!d.deck.every(i=>d.owned.includes(i))||d.wins.length!==10||!d.wins.every(num)||!num(d.tickets)||!num(d.dupes))return false;
+ if(!Array.isArray(d.owned)||new Set(d.owned).size!==d.owned.length||!d.owned.every(isCard))return false;
+ if(!Array.isArray(d.deck)||d.deck.length!==5||new Set(d.deck).size!==5||!d.deck.every(i=>d.owned.includes(i)||isLoan(i)))return false;
+ if(d.deck.filter(isLoan).length!==Math.max(0,5-d.owned.length))return false;
+ if(!Array.isArray(d.wins)||d.wins.length!==10||!d.wins.every(num)||!num(d.tickets)||!num(d.dupes)||!num(d.plays))return false;
+ if(d.taken!==undefined&&(!Array.isArray(d.taken)||d.taken.some(x=>!x||!isCard(x.i)||!num(x.m)||x.m>=10||d.owned.includes(x.i))||new Set(d.taken.map(x=>x.i)).size!==d.taken.length))return false;
  if(![...d.pin,...d.review].every(i=>Object.hasOwn(bank,i))||!Object.keys(d.done).every(getUnit)||!d.history.every(h=>num(h.n)))return false;
  if(!Object.values(d.runs).every(r=>r.ids.every(i=>Object.hasOwn(bank,i))&&r.ids[r.i]&&Array.isArray(r.picks)&&Array.isArray(r.opts)))return false;
- if(d.battle?.rewards!=null&&(!Array.isArray(d.battle.rewards)||!d.battle.rewards.every(i=>num(i)&&cards[i])))return false;
- if(d.battle&&!(d.battle.board.length===9&&d.battle.board.every(v=>!v||cards[v.id])&&[...d.battle.player,...d.battle.cpu].every(i=>cards[i])))return false;
+ if(d.battle){
+  const b=d.battle,t=b.trade,playable=i=>isCard(i)||isLoan(i);
+  if(!num(b.m)||b.m>9||![0,1].includes(b.side)||!Array.isArray(b.log)||!Array.isArray(b.board)||b.board.length!==9||!Array.isArray(b.player)||!Array.isArray(b.cpu))return false;
+  if(!b.board.every(v=>!v||playable(v.id)&&[0,1].includes(v.side)&&Array.isArray(v.v)&&v.v.length===4&&v.v.every(n=>num(n)&&n>=1&&n<=10)))return false;
+  if(!b.player.every(playable)||!b.cpu.every(isCard)||b.player.length+b.cpu.length+b.board.filter(Boolean).length!==10)return false;
+  if(!!b.end!==b.board.every(Boolean)||restoreMatch(d)===false)return false;
+  if(b.mine||b.rival||t){
+   const unique=xs=>Array.isArray(xs)&&xs.length===5&&new Set(xs).size===5;
+   if(!unique(b.mine)||!unique(b.rival)||!b.mine.every(playable)||!b.rival.every(isCard))return false;
+   if(!b.end&&!b.mine.every(i=>isLoan(i)||d.owned.includes(i)))return false;
+   const all=[...b.player,...b.cpu,...b.board.filter(Boolean).map(c=>c.id)].sort().join(',');
+   if(all!==[...b.mine,...b.rival].sort().join(',')||!b.player.every(i=>b.mine.includes(i))||!b.cpu.every(i=>b.rival.includes(i)))return false;
+   if(b.end){
+    const score=scoreSide(b,0);
+    if(!t||b.won!==(score>5)||b.tie!==(score===5))return false;
+    if(b.won){
+     if(t.kind!=='choose'&&!(t.kind==='gain'&&b.rival.includes(t.i)&&d.owned.includes(t.i)))return false;
+    }else if(b.tie){if(t.kind!=='tie')return false}
+    else if(t.kind==='lost'){
+     if(!isCard(t.i)||t.i!==stake(b.mine)||t.replacement!=null&&!playable(t.replacement))return false
+    }else if(t.kind!=='practice'||stake(b.mine)!=null)return false
+   }else if(t)return false
+  }
+  if(b.rewards!=null&&(!Array.isArray(b.rewards)||!b.rewards.every(isCard)))return false;
+ }
  const safe=(x,k='')=>typeof x==='string'?['essay','picks'].includes(k)||!/[<>&"'\x60]/.test(x):!x||typeof x!=='object'||Object.entries(x).every(([j,y])=>safe(y,Array.isArray(x)?k:j));
  if(d.pendingDraw!=null&&(!Array.isArray(d.pendingDraw)||![1,3].includes(d.pendingDraw.length)||!d.pendingDraw.every(a=>drawPool.includes(a.i)&&d.owned.includes(a.i)&&typeof a.fresh==='boolean')))return false;
  if(d.memo&&Object.entries(d.memo).some(([i,x])=>!words[i]||!num(x.stage)||x.stage>3||!num(x.due)))return false;
@@ -3235,8 +3404,8 @@ function studyAction(a,p,el){
 let filterShown=false,alv=0,via=0,ownedOnly=false,cardSearch='',drawResult=[];
 const thumb=i=>`<img class="thumb" loading="lazy" src="${schoolImage('cards/'+i+'.webp')}" alt="">`;
 const card=(i,turn=0,cl='')=>{
- const c=cards[i],v=rotate(c.v,turn);
- return `<span class="card r${c.r} ${cl}" role="img" aria-label="${c.name} レベル${c.lv} 上${v[0]} 右${v[1]} 下${v[2]} 左${v[3]}"><img loading="lazy" src="${schoolImage('cards/'+i+'.webp')}" alt=""><span class="ribbon" aria-hidden="true"><b>${ranks[c.r]}</b><small>Lv.${c.lv}</small></span><span class="numbers" aria-hidden="true">${v.map((n,j)=>`<i class="n${j}${n===10?' ten':''}">${n}</i>`).join('')}</span><strong>${c.name}</strong></span>`
+ const c=cardInfo(i),v=rotate(c.v,turn);
+ return `<span class="card r${c.r} ${cl}${c.loan?' loanCard':''}" role="img" aria-label="${c.name} レベル${c.lv} 上${v[0]} 右${v[1]} 下${v[2]} 左${v[3]}">${c.loan?flower+'<span class="loanSeal">貸</span>':`<img loading="lazy" src="${schoolImage('cards/'+i+'.webp')}" alt="">`}<span class="ribbon" aria-hidden="true"><b>${c.loan?'貸':ranks[c.r]}</b><small>Lv.${c.lv}</small></span><span class="numbers" aria-hidden="true">${v.map((n,j)=>`<i class="n${j}${n===10?' ten':''}">${n}</i>`).join('')}</span><strong>${c.name}</strong></span>`
 };
 const gameMenu=()=>`<div class="gameMenu">
  <div class="gameLinks">${[['game','対戦'],['album','図鑑・デッキ'],['draw','ガチャ']].map(([to,t])=>`<a href="#${to}" ${route===to?'aria-current="page"':''}>${t}</a>`).join('')}</div>
@@ -3253,12 +3422,6 @@ function nextGoal(){
 function missingPrize(m){
  return battleLoot[m].find(i=>!s.owned.includes(i))
 }
-function prizeHint(m){
- const i=missingPrize(m);
- if(i==null)return '限定札をすべて獲得';
- const left=winPrizes[m].indexOf(i)+1-s.wins[m];
- return '「'+cards[i].name+'」'+(i===challenges[m][0]?challenges[m][1]+'（あと'+(5-s.wins[m])+'勝でも獲得）':'まであと'+left+'勝')
-}
 function opponent(m){
  const unlocked=openFoe(m),wins=s.wins[m],need=passReq[m]-examCount(),tag=unlocked?'button':'div';
  let bits=[];
@@ -3266,49 +3429,61 @@ function opponent(m){
  if(need>0)bits.push('入試限定札 あと'+need+'枚');
  return `<${tag} class="foeRow ${unlocked?'':'locked'}" ${unlocked?`data-act="fight ${m}"`:''}>
  <span class="foeName">${thumb(foeImg[m])}<span><small>第${m+1}戦　${special(m)}</small><b>${foes[m]}</b></span></span>
- <span class="spoils">${battleLoot[m].map(i=>`<span title="${prizeLabel(m,i)}">${thumb(i)}<span><small>${s.owned.includes(i)?'獲得済み':i===challenges[m][0]?'技の札':prizeLabel(m,i)}</small>${cards[i].name}</span></span>`).join('')}</span>
+ <span class="spoils">${battleLoot[m].map(i=>`<span>${thumb(i)}<span><small>${s.owned.includes(i)?'所持':heldBy(i)!=null?'相手が所持':'未入手'}</small>${cards[i].name}</span></span>`).join('')}</span>
  <span class="foeInfo">${unlocked?`<small>${wins} 勝</small><span>${wins?'再戦':'挑む'}</span>`:`${ic('lock')}<span>${bits.join('<br>')}</span>`}</span>
  </${tag}>`
 }
+function recoverList(){
+ if(!s.taken?.length)return '';
+ return `<details data-disclosure="rematch" class="disclosure recoverList"><summary>取り返せる札 <small>${s.taken.length} 枚</small></summary>
+ <p>札を選ぶと、その札を持っている相手と再戦できます。勝ったらその札を選んで取り返そう。</p>
+ <div>${s.taken.map(({i,m})=>B(thumb(i)+`<span><b>${cards[i].name}</b><small>${foes[m]}　／　Lv.${cards[i].lv}</small></span>再戦　›`,'fight '+m+' '+i,'challengeBack')).join('')}</div></details>`
+}
 function hub(){
- const playing=s.battle&&!s.battle.end;
+ const playing=s.battle&&!s.battle.end,wait=owed();
  let rec=foes.findIndex((_,m)=>!s.wins[m]&&openFoe(m));
  if(rec<0)rec=foes.findLastIndex((_,m)=>openFoe(m)&&missingPrize(m)!=null);
- if(rec<0)rec=9;
- const target=playing?s.battle.m:rec, prize=missingPrize(target);
+ if(rec<0)rec=foes.findLastIndex((_,m)=>openFoe(m));
+ const target=playing||wait?s.battle.m:rec;
+ const lineup=playing||wait?s.battle.rival:opponentCards(target);
+ const prize=lineup.find(i=>heldBy(i)!=null)??lineup.find(i=>!s.owned.includes(i))??lineup[0];
  return wrap(gameMenu()+`<section class="banner wide calmGame"><div><small>第${target+1}戦　${foes[target]}</small><h1>古典札合戦</h1>
- <p class="prizeHint">${prizeHint(target)}</p>
- <div class="actions">${playing?A('対戦を再開','battle','btn gold'):B('対戦を始める','fight '+rec,'btn gold')}</div></div><div class="featureCard" aria-hidden="true">${card(prize??battleLoot[target].at(-1))}</div></section>
- <details class="disclosure" data-disclosure="roster" ${arg==='foes'?'open':''}><summary>対戦相手と報酬 <small>対戦限定　${battleLoot.flat().filter(i=>s.owned.includes(i)).length} / 35種</small></summary>
- <p class="foeIntro">相手を選ぶと「技の札」の条件が分かります。第３戦からは、前の相手への勝利と入試限定札が必要です。</p>
+ <p class="prizeHint">${wait?'前の勝負の受け取りが残っています。<br>相手の札を１枚選ぼう。':'勝てば相手の札を１枚選べます。<br>'+stakeMessage(playing?s.battle.mine:s.deck,true)}</p>
+ <div class="actions">${wait?A('勝利の札を選ぶ','battle','btn gold'):playing?A('対戦を再開','battle','btn gold'):B('対戦を始める','fight '+rec,'btn gold')}</div></div><div class="featureCard" aria-hidden="true">${card(prize)}</div></section>
+ ${recoverList()}
+ <details class="disclosure" data-disclosure="roster" ${arg==='foes'?'open':''}><summary>対戦相手と限定札 <small>対戦限定　${battleLoot.flat().filter(i=>s.owned.includes(i)).length} / 35種</small></summary>
+ <p class="foeIntro">対戦限定の札を紹介します。勝つと、相手が持っていた５枚の中から１枚を選べます。第３戦からは、前の相手への勝利と入試限定札の獲得実績が必要です。</p>
  <section class="roster">${foes.map((_,i)=>opponent(i)).join('')}</section></details>
  ${nextGoal()}
  <a class="homeGame" href="#musou"><h2>古語無双</h2><span>60秒で腕試し・ガチャ券に挑戦</span></a>`,'gamePage')
 }
-
 function rules(){
  let i=cards.find(c=>c.v[1]===6).i,j=cards.find(c=>c.v[3]===4&&c.i!==i).i;
- const m=route==='battle'?s.battle.m:null;
- modal('古典札合戦の遊び方',`${m!=null&&!s.owned.includes(challenges[m][0])?`<p class="skillTip">技の札「${cards[challenges[m][0]].name}」<br>${prizeLabel(m,challenges[m][0])}</p>`:''}<h3>１　手札を選び、空いたマスへ</h3><p>あなたは青緑、相手は朱色。５枚ずつ持ち、交互に１枚を置きます。最初の勝負はあなたが先攻です。決着ごとに先攻が交代します。</p><h3>２　上下左右の数字で攻める</h3><p>札の左上に並んだ４つの数字は、上・右・下・左の強さです。右隣の札を攻めるときは、自分の右と相手の左を比べます。</p><div class="demo">${card(i)}<b>右６ 対 左４</b>${card(j)}</div><p>左の札を後から置くと６が４に勝ち、右の札も自分の色に変わります。小さい数や同点では通常は何も起きません。斜めは比べません。</p><p>各方向の強さは１〜10。一局で一度だけ自分の札を右に90度回してから置けます。回転を戻すと権利は残ります。</p>
- <h3>３　盤面と手元の合計で勝負</h3><p>９マスが埋まったら、残る手札１枚も含めて６枚以上で勝ち。５対５は引き分けです。負けても札は減りません。</p>
+ modal('古典札合戦の遊び方',`<h3>１　手札を選び、空いたマスへ</h3><p>あなたは青緑、相手は朱色。５枚ずつ持ち、交互に１枚を置きます。最初の勝負はあなたが先攻です。決着ごとに先攻が交代します。</p><h3>２　上下左右の数字で攻める</h3><p>札の左上に並んだ４つの数字は、上・右・下・左の強さです。右隣の札を攻めるときは、自分の右と相手の左を比べます。</p><div class="demo">${card(i)}<b>右６ 対 左４</b>${card(j)}</div><p>左の札を後から置くと６が４に勝ち、右の札も自分の色に変わります。小さい数や同点では通常は何も起きません。斜めは比べません。</p><p>各方向の強さは１〜10。一局で一度だけ自分の札を右に90度回してから置けます。回転を戻すと権利は残ります。</p>
+ <h3>３　盤面と手元の合計で勝負</h3><p>９マスが埋まったら、残る手札１枚も含めて６枚以上で勝ち。５対５は引き分けです。</p>
+ <h3>４　勝負の後に動くのは１枚</h3>
+ <p><b>勝ったら</b>　相手が最初に持っていた５枚から好きな１枚を選びます。盤上で裏返った札や、相手が最後まで使わなかった札も選べます。すでに持っている札なら、重複札が１枚増えます。</p>
+ <p><b>負けたら</b>　対戦開始時のデッキで最もレベルが高い札を１枚、相手に渡します。同じレベルなら上下左右の数の合計が大きい札、それも同じならデッキの左にある札が対象です。勝負の前に対象の札を確認できます。</p>
+ <p><b>引き分けなら</b>　札の移動はありません。</p>
+ <h3>取られた札を取り返す</h3><p>対戦一覧の「取り返せる札」で札を選んで再戦し、勝ったらその札を選びましょう。デッキの空きには控えの強い札が入ります。手持ちが５枚に足りないときは貸し札で補います。貸し札は取られません。</p>
  <h3>上位戦では数字の組み合わせが鍵</h3><p><b>同数（第４〜６、９〜10戦）</b>　向かい合う数字が等しい辺が２組以上あれば、その組の相手札を取れます。例は３と３、６と６。</p><p><b>和（第７〜10戦）</b>　向かい合う数字の合計が同じ辺が２組以上なら、その組の相手札を取れます。例は２＋７と５＋４。</p><p>どちらも自分の札も組数に含みます。特別ルールで取った札は、周囲を通常の大小比較でさらに攻めます。これが連鎖です。</p>
- <h3>札の集め方</h3><p>初期５種、対戦限定35種、入試限定50種、ガチャ20種で全110種。初勝利・３勝目と、第１〜５戦では２勝目にも札が手に入ります。相手ごとの条件を満たして勝つと「技の札」も獲得。条件を満たさなくても同じ相手に通算５勝で手に入ります。再戦では相手の手札が１枚入れ替わります。</p>`)
+ <h3>札の集め方</h3><p>初期５種、対戦限定35種、入試限定50種、ガチャ対象20種で全110種。入試限定札を相手に渡しても、対戦相手の解放に使う獲得実績は残ります。</p>`)
 }
 const ways=['全て','初期','ガチャ','対戦','入試'];
 function cardList(){
  const l=tiers.flat().map(i=>cards[i]).filter(c=>(!ownedOnly||s.owned.includes(c.i))&&(!alv||c.lv===alv)&&(!via||ways[via]===c.via)&&normalize(c.read+c.name).includes(normalize(cardSearch)));
  const active=[alv?'Lv.'+alv:'',via?ways[via]:'',ownedOnly?'入手済み':''].filter(Boolean);
  return `<div class="row listCount"><small role="status">${l.length}種を表示${active.length?'　'+active.join(' ・ '):''}</small>${active.length||cardSearch?B('解除','clearAlbum','text'):''}</div>
- ${l.length?`<div class="albumList">${l.map(c=>B(card(c.i)+`<small>${s.deck.includes(c.i)?'編成中':s.owned.includes(c.i)?'入手済み':c.via+'・未入手'}</small>`,'detail '+c.i,'bare '+(s.owned.includes(c.i)?'':'missing'))).join('')}</div>`:'<p class="center">条件に合う札がありません。</p>'}`
+ ${l.length?`<div class="albumList">${l.map(c=>B(card(c.i)+`<small>${s.deck.includes(c.i)?'編成中':s.owned.includes(c.i)?'入手済み':heldBy(c.i)!=null?'再戦で取り返す':c.via+'・未入手'}</small>`,'detail '+c.i,'bare '+(s.owned.includes(c.i)?'':'missing'))).join('')}</div>`:'<p class="center">条件に合う札がありません。</p>'}`
 }
 function album(){
  const options=(a,k)=>a.map((x,i)=>`<option value="${i}" ${i===k?'selected':''}>${x}</option>`).join('');
  return wrap(gameMenu()+` <div class="albumBar"><h1>札図鑑 <small>${s.owned.length} / 110種</small></h1>${search('cardSearch',cardSearch,'札の名前・よみで検索')}
  ${B('絞り込み','filter','text','filter','aria-controls="filters" aria-expanded="'+filterShown+'"')}</div>
- <details class="disclosure deckDisclosure" data-disclosure="deck"><summary>対戦デッキを編成</summary>
+ <details class="disclosure deckDisclosure" data-disclosure="deck" ${arg==='deck'?'open':''}><summary>対戦デッキを編成</summary>
  <section class="deckPanel">
- <div class="row"><div><small>入れ替える札を選んでください。</small></div>${B('おまかせ編成','autoDeck','text','star','title="強い札から５枚を選ぶ"')}</div>
- <div class="deck edit">${s.deck.map((i,j)=>B(card(i),'choose '+j,'bare','','aria-label="'+cards[i].name+'を入れ替える"')).join('')}</div></section></details>
+ <div class="row"><div><small>${s.deck.some(isLoan)?'足りない分は貸し札で補っています。新たに獲得した札と自動で入れ替わります。':'入れ替える札を選んでください。'}</small></div>${B('おまかせ編成','autoDeck','text','star','title="強い札から５枚を選ぶ"')}</div>
+ <div class="deck edit">${s.deck.map((i,j)=>B(card(i),'choose '+j,'bare','','aria-label="'+cardInfo(i).name+'を入れ替える"')).join('')}</div></section></details>
  <div id="filters" ${filterShown?'':'hidden'}>
  <label>入手方法<select id="via">${options(ways,via)}</select></label>
  <label>レベル<select id="tier">${options(Array.from({length:11},(_,i)=>i?'Lv.'+i:'全て'),alv)}</select></label>
@@ -3324,9 +3499,9 @@ function applyFilter(el){
 }
 
 function detail(i){
- let c=cards[i],has=s.owned.includes(i),use=s.deck.includes(i);
- modal(c.name,`<div class="detail">${card(i)}<div><small>${c.read}</small><p>${c.text}</p><strong>${has?'入手済み':'未入手'}　Lv.${c.lv} / ${ranks[c.r]}</strong><p>${c.source}</p></div></div>
- <div class="actions bottom">${has?use?B('入れ替える','choose '+s.deck.indexOf(i)):B('デッキに入れる','equip '+i):c.exam>=0?A('この演習へ','study/'+group(3)[c.exam].id):c.foe>=0?openFoe(c.foe)?B('対戦する','fight '+c.foe):A('解放条件を見る','game/foes'):A('ガチャへ','draw')}
+ let c=cards[i],has=s.owned.includes(i),use=s.deck.includes(i),rival=heldBy(i);
+ modal(c.name,`<div class="detail">${card(i)}<div><small>${c.read}</small><p>${c.text}</p><strong>${has?'入手済み':rival!=null?foes[rival]+'が所持':'未入手'}　Lv.${c.lv} / ${ranks[c.r]}</strong><p>${c.source}</p></div></div>
+ <div class="actions bottom">${rival!=null?B('取り返しに行く','fight '+rival+' '+i):''}${rival!=null&&['初期','対戦'].includes(c.via)?'':has?use?B('入れ替える','choose '+s.deck.indexOf(i)):B('デッキに入れる','equip '+i):c.exam>=0?A('この演習へ','study/'+group(3)[c.exam].id):c.foe>=0?openFoe(c.foe)?B('対戦する','fight '+c.foe):A('解放条件を見る','game/foes'):A('ガチャへ','draw')}
  ${!has&&c.via==='ガチャ'&&s.dupes>=3?B('重複３枚で交換','exchange '+i,'btn alt'):''}</div>`)
 }
 function chooseSlot(i,slot){
@@ -3413,7 +3588,7 @@ function lottery(){
 }
 const around=p=>[p>=3?p-3:-1,p%3===2?-1:p+1,p<=5?p+3:-1,p%3===0?-1:p-1];
 function deploy(board,at,id,side,turn,m){
- const b=board.map(x=>x?{...x}:null),v=rotate(cards[id].v,turn);
+ const b=board.map(x=>x?{...x}:null),v=rotate(cardInfo(id).v,turn);
  b[at]={id,side,v,turn};const events=[],queue=[];
  const flip=(p,kind,from=at)=>{if(!b[p]||b[p].side===side)return;b[p].side=side;events.push({p,kind,from});if(kind!=='通常')queue.push(p)};
  let pairs=around(at).map((p,d)=>!b[p]?null:{p,a:v[d],b:b[p].v[(d+2)%4]}).filter(Boolean);
@@ -3441,41 +3616,17 @@ function think(b,rnd=Math.random){
  }));
  return b.m===0?moves[Math.floor(rnd()*moves.length)]:moves.sort((a,b)=>b.score-a.score)[0]
 }
-function rivalHand(m){
- const ids=[...opponentDecks[m]];
- if(s.wins[m]){
-  const slot=(s.plays+m)%ids.length;
-  const pool=shuffle(tiers[m].filter(i=>!ids.includes(i)));
-  ids[slot]=pool[0]
- }
- return shuffle(ids)
-}
-function newMatch(m){
- return {m,side:s.plays%2,board:Array(9).fill(null),player:[...s.deck],cpu:rivalHand(m),used:false,turn:0,sel:null,end:false,log:[],last:-1,events:[]}
-}
 const scoreSide=(b,side)=>b.board.filter(x=>x?.side===side).length+(side===0?b.player:b.cpu).length;
 function move(b,p,id){
  if(b.end||p<0||p>8||b.board[p])return;
  let hand=b.side===0?b.player:b.cpu;
  if(!hand.includes(id))return;
  let t=deploy(b.board,p,id,b.side,b.turn,b.m);
- if(!b.side){
-  if(t.events.length>=2)b.multi=true;
-  if(t.events.some(e=>e.kind==='同数'||e.kind==='和'))b.technique=true;
- }
  b.board=t.board;b.last=p;b.events=t.events;
  hand.splice(hand.indexOf(id),1);
- b.log.unshift((b.side?'相手':'自分')+'の「'+cards[id].name+'」'+(t.events.length?'　'+[...new Set(t.events.map(e=>e.kind))].join('・')+'で'+t.events.length+'枚獲得':'を配置'));
+ b.log.unshift((b.side?'相手':'自分')+'の「'+cardInfo(id).name+'」'+(t.events.length?'　'+[...new Set(t.events.map(e=>e.kind))].join('・')+'で'+t.events.length+'枚返した':'を配置'));
  if(b.turn)b.used=true;b.turn=0;b.sel=null;
- if(b.board.every(Boolean)){
-  b.end=true;b.won=scoreSide(b,0)>5;b.tie=scoreSide(b,0)===5;b.reward=null;
-  s.plays++;
-  if(b.won){
-   let w=++s.wins[b.m];
-   const [bonus,,test]=challenges[b.m];
-   b.rewards=[winPrizes[b.m][w-1],(w>=5||test(b))?bonus:null].filter(i=>i!=null&&award(i));
-   b.reward=b.rewards[0]??null
-  }
+ if(b.board.every(Boolean)){settle(b);
  }else b.side=1-b.side
 }
 /* A move is saved before its animation starts. Nothing visual changes the board state. */
@@ -3538,7 +3689,7 @@ const TableFx=(()=>{
    scores.forEach((el,i)=>{el.textContent=scoreSide(b,i);el.classList.remove('scoreTick')});
    status.textContent=prompt;
    if(after){
-    BiyoriAudio.cue(b.won?'win':'lose');
+    BiyoriAudio.cue(b.won?'win':b.tie?'land':'lose');
     if(!quiet)after.classList.add('showResult');after.scrollIntoView({block:'nearest'})
    }else autoMove(470)
   };
@@ -3549,7 +3700,7 @@ const TableFx=(()=>{
    release();return
   }
   playing=true;locked.inert=true;arena.classList.add('inFlight');
-  status.textContent=who+'の手　'+cards[id].name;
+  status.textContent=who+'の手　'+cardInfo(id).name;
   scores.forEach((el,i)=>el.textContent=before[i]);
   for(const e of events){
    const cell=cells[e.p];
@@ -3598,8 +3749,8 @@ const TableFx=(()=>{
     const cap=ornament(z,'takeSeal','',e.kind==='通常'?'＋１':e.kind+' ＋１');
     later(610,()=>cap.remove());
     if(i===events.length-1){
-     status.textContent=who+'が'+events.length+'枚獲得！';
-     if(events.length>=2)ornament(log,'streakText '+(side?'foeInk':'selfInk'),'',(events.some(q=>q.kind==='連鎖')?'連鎖！　':'一手で')+events.length+'枚獲得')
+     status.textContent=who+'が'+events.length+'枚返した！';
+     if(events.length>=2)ornament(log,'streakText '+(side?'foeInk':'selfInk'),'',(events.some(q=>q.kind==='連鎖')?'連鎖！　':'一手で')+events.length+'枚返した')
     }
    })
   });
@@ -3617,30 +3768,104 @@ function autoMove(delay=910){
   const {p,id}=think(b);TableFx.play(b,p,id)
  },delay)
 }
+function stakeMessage(hand,compact=false){
+ const i=stake(hand);
+ if(i==null)return '貸し札だけのため、負けても所持札は減りません。';
+ return compact?'負けると「'+cards[i].name+'」を渡します。':
+  '負けると、最高レベルの「'+cards[i].name+'」（Lv.'+cards[i].lv+'）が相手の札になります。'
+}
+function previewMatch(m,wanted=null){
+ if(!openFoe(m))return;
+ if(owed()){go('battle');return}
+ const b=s.battle,resume=b&&!b.end;
+ const risk=stake(s.deck),deck=opponentCards(m,wanted);
+ const aim=deck.includes(wanted)&&heldBy(wanted)===m?wanted:deck.find(id=>heldBy(id)===m);
+ const undo=resume?`<p class="skillTip">${foes[b.m]}との勝負を中断中です。新しく始めると中断した盤面は消えます。${A('中断した勝負に戻る','battle','text')}</p>`:'';
+ modal(foes[m]+'との対戦',`${undo}<div class="row duelLine"><b>自分のデッキ</b><small>${special(m)}ルール　${s.plays%2?'相手':'あなた'}が先攻</small></div>
+ <div class="deck matchDeck riskDeck">${s.deck.map(i=>`<div class="${i===risk?'atRisk':''}">${card(i)}${i===risk?'<span>敗北時</span>':''}</div>`).join('')}</div>
+ <div class="terms"><div><b>勝ち</b><span>相手の５枚から、好きな１枚を選びます。</span></div>
+ <div><b>負け</b><span>${risk==null?'今回はすべて貸し札です。所持札は減りません。':`「<strong>${cards[risk].name}</strong>」（Lv.${cards[risk].lv}）を相手に渡します。`}</span></div>
+ <div><b>引き分け</b><span>札の移動はありません。</span></div></div>
+ ${risk==null?'':'<small class="stakeRule">最高レベルの札が対象です。同じなら４方向の合計が大きい札、それも同じなら左の札です。</small>'}
+ ${aim!=null?`<p class="returnInfo">${thumb(aim)}<span>今回は「${cards[aim].name}」を取り返せます。</span></p>`:''}
+ <details class="disclosure opponentPreview"><summary>相手の手札を確認する</summary><div class="deck matchDeck">${deck.map(i=>card(i)).join('')}</div></details>
+ ${!s.plays?'<p>隣り合う札の数字を比べ、大きい方が相手の札を裏返します。手元も含めて６枚以上で勝ちです。</p>':''}
+ <div class="actions bottom">${B(resume?'新しい勝負を始める':'勝負開始','duel '+m+(aim!=null?' '+aim:''),'btn','sword')}${A('デッキ編成','album/deck','text')}</div>`)
+}
+function winningPick(b){
+ return `<div class="victoryDraft"><div class="row"><div><h2>勝利！　１枚を選ぼう</h2><p>${foes[b.m]}が持っていた札です。札を押すと、詳しく見られます。</p></div>${tallyStrip(b)}</div>
+ <div class="draftRow">${b.rival.map(i=>B(card(i)+`<span class="draftName">${cards[i].name}</span><small>${s.owned.includes(i)?'重複札 ＋１':heldBy(i)!=null?'取り返す':'未入手'}</small>`,'offer '+i,'bare draftCard '+(s.owned.includes(i)?'again':heldBy(i)!=null?'recover':'newCard'))).join('')}</div></div>`
+}
+function offerCard(i){
+ const b=s.battle;
+ if(!owed(b)||!b.rival.includes(i))return;
+ const c=cards[i],copy=s.owned.includes(i),back=heldBy(i)!=null;
+ modal('この札を選びますか？',`<div class="detail offerDetail">${card(i)}<div>
+ <small>Lv.${c.lv}　${ranks[c.r]}</small><h3>${c.name}</h3><small>${c.read}</small>
+ <p>${c.text}</p></div></div>
+ <p class="offerNote">${copy?'すでに持っている札です。重複札が１枚増えます。重複札３枚でガチャ対象の未入手札と交換できます。':back?'相手に渡した札を取り返せます。':'新しい札として図鑑に加わります。'}</p>
+ <div class="actions">${B(copy?'重複札をもらう':back?'この札を取り返す':'この札をもらう','claim '+i,'btn','cards')}${B('選び直す','close','text')}</div>`)
+}
+function tallyStrip(b){
+ return `<div class="finalTally"><span>自分 <b>${scoreSide(b,0)}</b></span> 対 <span><b>${scoreSide(b,1)}</b> 相手</span></div>`
+}
+function matchResult(b){
+ const t=b.trade;
+ if(owed(b))return `<section class="space panel matchend" id="spoils" tabindex="-1">${winningPick(b)}</section>`;
+ let title=b.won?'勝利！':b.tie?'引き分け':'敗北',message='',face='',rematch='';
+ if(!t){
+  message=(b.rewards??(b.reward==null?[]:[b.reward])).map(i=>'「'+cards[i].name+'」を獲得').join('　')||'前のルールで終了した対戦です。'
+ }else if(t.kind==='gain'){
+  title=t.back?'札を取り返した！':t.fresh?'札を獲得！':'重複札を獲得！';
+  face=card(t.i);message='「'+cards[t.i].name+'」を'+foes[b.m]+'から受け取りました。'+(t.fresh?'':'　重複札は合計'+s.dupes+'枚です。')
+ }else if(t.kind==='lost'){
+  const c=cards[t.i];face=card(t.i);
+  message='「'+c.name+'」（Lv.'+c.lv+'）を'+foes[b.m]+'に渡しました。';
+  if(heldBy(t.i)===b.m){message+='再戦して勝つと取り返せます。';rematch=' '+t.i}
+  else if(s.owned.includes(t.i))message+='この札はすでに取り戻しています。';
+  if(t.replacement!=null&&s.deck.includes(t.replacement)){
+   message+='<small class="deckChange">代わりに「'+cardInfo(t.replacement).name+'」をデッキに入れました。</small>'
+  }
+ }else message=b.tie?'引き分けのため、札の移動はありません。':'今回は貸し札だけでの対戦でした。取られた札はありません。';
+ return `<section class="space panel matchend exchangeEnd ${t?.kind==='lost'?'lostCard':''}" tabindex="-1">
+  ${face?`<div class="endFace">${face}</div>`:''}<div class="endText"><h2>${title}</h2>${tallyStrip(b)}<p>${message}</p>
+  <small>${foes[b.m]}戦　通算 ${s.wins[b.m]} 勝</small></div>
+  <div class="actions">${B(rematch?'取り返しに行く':'再戦','fight '+b.m+rematch,'btn gold')}${A('デッキ編成','album/deck','text')}${A('対戦一覧','game','text')}</div>
+ </section>${nextGoal()}`
+}
+function finishChoice(i){
+ if(!claimCard(i))return;
+ dlg.close();BiyoriAudio.cue('prize',cards[i].lv);
+ render(true);
+ const result=$('.matchend');
+ if(!result)return;
+ if(!s.calmBoard)result.classList.add('redeemed');
+ result.focus({preventScroll:true});result.scrollIntoView({block:'nearest'})
+}
 function arena(){
  let b=s.battle,lock=b.side!==0||b.end;
  let hand=(list,mine)=>list.map(i=>B(card(i,mine&&b.sel===i?b.turn:0),(mine?'select ':'inspect ')+i,'handcard '+(mine&&b.sel===i?'selected':''),'',mine&&lock?'disabled':'')).join('');
  const canSpin=!b.used&&b.sel!=null&&!lock;
  return wrap(`<div class="arenaTop">${A(b.end?'対戦一覧':'中断する','game','text','close')}<h1><small>第${b.m+1}戦</small>${foes[b.m]}</h1><div class="arenaTools">${BiyoriAudio.control()}${B(special(b.m)+'ルール','rules','text','info')}</div></div>
  <div class="scoreboard"><b>自分 <strong>${scoreSide(b,0)}</strong></b><span aria-live="polite">${b.end?(b.won?'勝利！':b.tie?'引き分け':'相手の勝利'):b.side?'相手が考え中…':b.sel==null?'手札を選ぼう':'置く場所を選ぼう'}</span><b><strong>${scoreSide(b,1)}</strong> 相手</b></div>
- <div class="playarea"><div class="mine"><div class="row"><b>${b.sel==null?'自分の手札':cards[b.sel].name}</b>${canSpin?B(b.turn?'元に戻す':'右に90度','spin','text spin','rotate'):`<small>${b.used?'回転済み':b.player.length+'枚'}</small>`}</div>
+ <div class="playarea"><div class="mine"><div class="row"><b>${b.sel==null?'自分の手札':cardInfo(b.sel).name}</b>${canSpin?B(b.turn?'元に戻す':'右に90度','spin','text spin','rotate'):`<small>${b.used?'回転済み':b.player.length+'枚'}</small>`}</div>
 <div class="hand">${hand(b.player,true)}</div></div>
  <div class="boardarea"><div class="board">${b.board.map((x,p)=>x?B(card(x.id,x.turn,'placed')+`<span class="owner">${x.side?'相':'自'}</span>`,'inspect '+x.id+' '+x.turn,'cell owner'+x.side+(b.last===p?' latest':'')):B(`<span>${b.sel==null?flower:'<i class="placeMark"></i>'}</span>`,'put '+p,'cell free','','aria-label="'+(Math.floor(p/3)+1)+'行'+(p%3+1)+'列に置く" '+(lock||b.sel==null?'disabled':''))).join('')}</div>
- <div class="movelog" aria-live="polite">${b.log.slice(0,2).map(l=>`<div>${esc(l)}</div>`).join('')||(s.owned.includes(challenges[b.m][0])?'大きい数字を相手に向けよう。':'技の札　'+challenges[b.m][1])}</div></div>
+ <div class="movelog" aria-live="polite">${b.log.slice(0,2).map(l=>`<div>${esc(l)}</div>`).join('')||stakeMessage(b.mine||s.deck,true)}</div></div>
  <div class="enemy"><div class="row"><b>相手の手札</b><span>${b.cpu.length}枚</span></div><div class="hand">${hand(b.cpu,false)}</div></div>
- </div>${b.end?`<div class="row space panel matchend"><div><h2>${b.won?'勝利！':b.tie?'引き分け':'もう一度挑戦しよう'}</h2><div class="finalTally"><span>自分 <b>${scoreSide(b,0)}</b></span> 対 <span><b>${scoreSide(b,1)}</b> 相手</span></div>${(b.rewards??(b.reward!=null?[b.reward]:[])).map(i=>`<p>${thumb(i)}${i===challenges[b.m][0]?'技の札':'限定札'}「${cards[i].name}」を獲得！</p>`).join('')}<p>通算 ${s.wins[b.m]} 勝　${prizeHint(b.m)}</p></div><div class="actions">${B('再戦','fight '+b.m,'btn gold')}${A('デッキ編成','album','text')}</div></div>${nextGoal()}`:''}`,'arena')
+ </div>${b.end?matchResult(b):''}`,'arena')
 }
 function gameAction(a,p,y,el){
  let n=Number(p),b=s.battle;
- if(TableFx.busy()&&['select','spin','put','fight','duel'].includes(a))return;
+ if(TableFx.busy()&&['select','spin','put','fight','duel','offer','claim'].includes(a))return;
  switch(a){
  case 'rules':rules();break;
  case 'detail':detail(n);break;
- case 'inspect':modal(cards[n].name,`<div class="center inspect">${card(n,+y||0)}<p>${cards[n].text}</p></div>`);break;
+ case 'inspect':modal(cardInfo(n).name,`<div class="center inspect">${card(n,+y||0)}<p>${cardInfo(n).text}</p></div>`);break;
  case 'filter':filterShown=!filterShown;$('#filters').hidden=!filterShown;el.setAttribute('aria-expanded',filterShown);break;
  case 'clearAlbum':alv=via=0;ownedOnly=false;cardSearch='';render(true);$('#cardSearch').focus({preventScroll:true});break;
  case 'pool':alv=0;via=2;ownedOnly=false;filterShown=false;cardSearch='';go('album');break;
- case 'autoDeck':s.deck=[...s.owned].sort((a,b)=>cards[b].lv-cards[a].lv||cards[b].v.reduce((x,y)=>x+y)-cards[a].v.reduce((x,y)=>x+y)).slice(0,5);render(true);msg('次の対戦用に編成しました');break;
+ case 'autoDeck':s.deck=[...s.owned].sort(byPower).slice(0,5);fillDeck();render(true);msg('次の対戦用に編成しました');break;
  case 'equip':chooseSlot(n);break;
  case 'choose':chooseSlot(null,n);break;
  case 'swap':if(s.owned.includes(n)&&!s.deck.includes(n)&&s.deck[+y]!=null){s.deck[+y]=n;dlg.close();render(true);msg('デッキに「'+cards[n].name+'」を入れました')}break;
@@ -3649,11 +3874,10 @@ function gameAction(a,p,y,el){
  case 'machine':drawResult=[];delete s.pendingDraw;render(true);break;
  case 'unveil':revealDraw();break;
  case 'pull':if(Date.now()>=suppressDial)pullCards(n);break;
- case 'fight':
-  if(!openFoe(n))return;
-  if(b&&!b.end){modal('中断中の勝負があります',`<p>${foes[b.m]}との勝負を再開するか、中断した盤面を消して新しい勝負を始めます。</p><div class="actions">${A('再開','battle')}${B('新しい勝負','duel '+n,'btn alt')}</div>`);return}
-  modal(foes[n]+'との対戦',`<p>${special(n)}ルール　・　${s.plays%2?'相手':'あなた'}が先攻</p><div class="deck matchDeck">${s.deck.map(id=>card(id)).join('')}</div><p>${prizeHint(n)}</p>${!s.owned.includes(challenges[n][0])&&missingPrize(n)!==challenges[n][0]?`<p class="skillTip">技の札「${cards[challenges[n][0]].name}」<br>${prizeLabel(n,challenges[n][0])}</p>`:''}${!s.plays?'<p>隣の札と向かい合う数字を比べ、大きければ取れます。手元を含めて６枚で勝利です。</p>':''}<div class="actions">${B('勝負開始','duel '+n,'btn','sword')}${A('デッキ編成','album','text')}</div>`);break;
- case 'duel':if(openFoe(n)){s.battle=newMatch(n);go('battle')}break;
+ case 'offer':if(route==='battle')offerCard(n);break;
+ case 'claim':if(route==='battle')finishChoice(n);break;
+ case 'fight':previewMatch(n,y==null?null:Number(y));break;
+ case 'duel':if(owed()){go('battle');break}if(openFoe(n)){s.battle=newMatch(n,y==null?null:Number(y));go('battle')}break;
  case 'select':if(!b.end&&!b.side&&b.player.includes(n)){b.sel=b.sel===n?null:n;b.turn=0;render(true);TableFx.touch()}break;
  case 'spin':if(!b.used&&!b.side&&b.sel!=null){b.turn=1-b.turn;render(true);TableFx.touch(true)}break;
  case 'put':if(!b.side&&!b.end&&b.sel!=null&&!b.board[n]){TableFx.play(b,n,b.sel)}break
