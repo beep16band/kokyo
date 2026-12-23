@@ -2780,11 +2780,22 @@ function claimCard(i){
  b.trade={kind:'gain',i,fresh,back};
  save();return true
 }
-const drawChances=[50,30,14,5,1];
+// Gacha balance: SSR/極 rates are unchanged by the SR-only guarantee.
+const drawChances=[60,27,10,2.5,0.5];
+const drawPityLimit=20;
+const exchangeCosts=[3,6,15,50,150];
+const exchangeCost=i=>drawPool.includes(i)?exchangeCosts[cards[i].r]:Infinity;
+function exchangeCard(i){
+ const cost=exchangeCost(i);
+ if(!Number.isFinite(cost)||s.dupes<cost||s.owned.includes(i))return false;
+ if(!award(i))return false;
+ s.dupes-=cost;
+ return true
+}
 function drawOne(rnd=Math.random){
  if(!s.tickets)return null;
  let n=rnd()*100,r=0;while(r<4&&n>=drawChances[r])n-=drawChances[r++];
- if(s.pity>=9&&r<2)r=2;
+ if(s.pity>=drawPityLimit-1&&r<2)r=2;
  s.pity=r>=2?0:s.pity+1;
  const all=drawPool.filter(i=>cards[i].r===r),avail=all.filter(i=>!s.owned.includes(i));
  const pool=avail.length?avail:all;
@@ -3502,7 +3513,7 @@ function detail(i){
  let c=cards[i],has=s.owned.includes(i),use=s.deck.includes(i),rival=heldBy(i);
  modal(c.name,`<div class="detail">${card(i)}<div><small>${c.read}</small><p>${c.text}</p><strong>${has?'入手済み':rival!=null?foes[rival]+'が所持':'未入手'}　Lv.${c.lv} / ${ranks[c.r]}</strong><p>${c.source}</p></div></div>
  <div class="actions bottom">${rival!=null?B('取り返しに行く','fight '+rival+' '+i):''}${rival!=null&&['初期','対戦'].includes(c.via)?'':has?use?B('入れ替える','choose '+s.deck.indexOf(i)):B('デッキに入れる','equip '+i):c.exam>=0?A('この演習へ','study/'+group(3)[c.exam].id):c.foe>=0?openFoe(c.foe)?B('対戦する','fight '+c.foe):A('解放条件を見る','game/foes'):A('ガチャへ','draw')}
- ${!has&&c.via==='ガチャ'&&s.dupes>=3?B('重複３枚で交換','exchange '+i,'btn alt'):''}</div>`)
+ ${!has&&drawPool.includes(i)?s.dupes>=exchangeCost(i)?B('重複'+exchangeCost(i)+'枚で交換','exchange '+i,'btn alt'):`<p>交換：重複札${exchangeCost(i)}枚（あと${exchangeCost(i)-s.dupes}枚）</p>`:''}</div>`)
 }
 function chooseSlot(i,slot){
  let toDeck=slot===undefined,l=toDeck?s.deck:s.owned.filter(j=>!s.deck.includes(j)).sort((a,b)=>cards[b].lv-cards[a].lv);
@@ -3583,8 +3594,8 @@ function lottery(){
  ${Daybook.status()}
  <details class="disclosure" data-disclosure="odds"><summary>出現率と入手条件</summary><div class="chance">${drawChances.map((v,i)=>`<div><b>${ranks[i]}</b>${v}%</div>`).join('')}</div>
  <p>無料の学習報酬です。１回につき券１枚。最初に３枚。毎日、ログインと３つのミッション全達成で各１枚。各単元で初めて１問以上正解したときと、初めて満点を取ったときに各１枚、今日の一問の正解と古語かるた５枚の取り切りで、それぞれ１日１枚もらえます。古語無双でも10問以上に答えて正答率70％以上で終えると、１日１枚もらえます。</p>
- <p>あと <b>${10-s.pity} 回以内</b>にSR以上が確定。９回連続でSR未満なら、次のN・RをSRに変更します。このときの内訳はSR 94％、SSR 5％、極 1％です。</p>
- <p>各レア度の未入手札から均等に抽選し、そのレア度を集め終わると重複札になります。重複３枚でガチャ対象の好きな未入手札１枚と交換できます。</p>${B('対象20種を見る','pool','text','cards')}</details>`,'narrow')
+ <p>あと <b>${Math.max(1,drawPityLimit-s.pity)} 回以内</b>にSR以上が確定。${drawPityLimit-1}回連続でSR未満なら、次のN・RをSRに変更します。このときの内訳はSR ${drawChances.slice(0,3).reduce((a,b)=>a+b,0)}％、SSR ${drawChances[3]}％、極 ${drawChances[4]}％です。３連も１回ずつ数えます。</p>
+ <p>各レア度の未入手札から均等に抽選し、そのレア度を集め終わると重複札になります。ガチャ対象の未入手札１枚と交換するために必要な重複札の枚数は、${exchangeCosts.map((v,i)=>ranks[i]+' '+v+'枚').join('、')}です。</p>${B('対象20種を見る','pool','text','cards')}</details>`,'narrow')
 }
 const around=p=>[p>=3?p-3:-1,p%3===2?-1:p+1,p<=5?p+3:-1,p%3===0?-1:p-1];
 function deploy(board,at,id,side,turn,m){
@@ -3869,7 +3880,7 @@ function gameAction(a,p,y,el){
  case 'equip':chooseSlot(n);break;
  case 'choose':chooseSlot(null,n);break;
  case 'swap':if(s.owned.includes(n)&&!s.deck.includes(n)&&s.deck[+y]!=null){s.deck[+y]=n;dlg.close();render(true);msg('デッキに「'+cards[n].name+'」を入れました')}break;
- case 'exchange':if(drawPool.includes(n)&&s.dupes>=3&&award(n)){s.dupes-=3;render(true);detail(n)}break;
+ case 'exchange':if(exchangeCard(n)){render(true);detail(n)}break;
  case 'batch':if(!turning){drawCount=n;render(true)}break;
  case 'machine':drawResult=[];delete s.pendingDraw;render(true);break;
  case 'unveil':revealDraw();break;
